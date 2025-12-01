@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
-:root {
-  /* Colors */
+@theme {
   --color-primary: #FF0831;
   --color-accent: #FFCCD4;
   --color-neutral: #060606;
   --color-soft-gray: #E6E6E6;
   --color-base: #FFFFFF;
 
-  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-calendar: var(--font-poppins);
+}
+
+:root {
   --font-sans: var(--font-inter);
   --font-calendar: var(--font-poppins);
 }
