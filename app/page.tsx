@@ -1,36 +1,23 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Calendar from '@/component/organisms/Calendar';
 import EventCard from '@/component/molecules/EventCard';
 import EmptyState from '@/component/molecules/EmptyState';
-import { Event } from '@/component/types/types';
 import { getEventsForDate } from '@/component/utils/calendar-utils';
+import { useEventStore } from '@/store/useEventStore';
 
 export default function Home() {
-  const [events, setEvents] = useState<Event[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { events, loading, fetchEvents } = useEventStore();
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
 
-
   useEffect(() => {
-    async function fetchEvents() {
-      try {
-        const response = await fetch('https://api.npoint.io/3ffc10b11b4dd82745be');
-        const data = await response.json();
-        setEvents(data);
-      } catch (error) {
-        console.error('Failed to fetch events:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
     fetchEvents();
-  }, []);
+  }, [fetchEvents]);
 
   const selectedEvents = getEventsForDate(events, selectedDate);
 
@@ -90,7 +77,7 @@ export default function Home() {
         </header>
 
 
-        <div className="bg-base rounded-[20px] shadow-[0_20px_60px_rgba(0,0,0,0.08)] overflow-hidden relative pb-10">
+        <div className="bg-white rounded-[20px] shadow-[0_20px_60px_rgba(0,0,0,0.08)] overflow-hidden relative pb-10">
 
           <div className="relative flex items-center justify-center pt-6 px-8 mb-8">
 
